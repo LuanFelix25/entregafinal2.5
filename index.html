@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gerenciamento de Tarefas</title>
+  <link rel="stylesheet" href="estiloGlobais.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .index-menu {
+      background: var(--surface, #2d3748);
+      padding: 2rem;
+      border-radius: 1rem;
+      max-width: 600px;
+      margin: 3rem auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+      text-align: center;
+    }
+    .index-menu h1 { font-size: 2.2rem; margin-bottom: 1.5rem; }
+    .index-menu ul { list-style: none; padding: 0; margin: 2rem 0; }
+    .index-menu li { margin: 1rem 0; }
+    .index-menu a {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      border-radius: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      background: var(--primary, #48bb78);
+      color: var(--background, #1a202c);
+      text-decoration: none;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .index-menu a:hover { background: var(--primary-hover, #38a169); color: #fff; }
+    .index-menu .desc { color: var(--text-secondary, #a0aec0); font-size: 1rem; margin-bottom: 2rem; }
+    .file-link { background: var(--secondary, #4299e1) !important; color: #fff !important; }
+    .file-link:hover { background: var(--secondary-hover, #3182ce) !important; }
+    #app { padding: 2rem; }
+  </style>
+</head>
+<body>
+  <!-- Menu Inicial -->
+  <div id="menu" class="index-menu">
+    <h1>Sistema de Gerenciamento de Tarefas</h1>
+    <div class="desc">
+      Bem-vindo! Escolha uma das páginas do sistema para navegar ou testar.<br>
+      <strong>Dica:</strong> Use os botões abaixo para acessar cada funcionalidade.
+    </div>
+    <ul>
+      <li><a onclick="showPage('login')">Login</a></li>
+      <li><a onclick="showPage('cadastro')">Cadastro</a></li>
+      <li><a onclick="showPage('dashboard')">Dashboard</a></li>
+      <li><a onclick="showPage('criar-tarefa')">Criar Tarefa</a></li>
+      <li><a onclick="showPage('tarefa-criada')">Tarefa Criada (Feedback)</a></li>
+      <li><a onclick="showPage('editar-tarefa')">Editar Tarefa</a></li>
+      <li><a onclick="showPage('detalhes-tarefa')">Detalhes da Tarefa</a></li>
+      <li><a onclick="showPage('confirmar-exclusao')">Confirmar Exclusão</a></li>
+    </ul>
+    <footer class="site-footer">
+      <p>&copy; 2025 Projeto Acadêmico</p>
+    </footer>
+  </div>
+
+  <!-- Área de renderização -->
+  <main id="app"></main>
+
+  <!-- Templates escondidos -->
+
+  <!-- LOGIN -->
+  <template id="login">
+    <div class="auth-container">
+      <header class="auth-header"><h1>Sistema de Gerenciamento de Tarefas</h1></header>
+      <main>
+        <div class="auth-card">
+          <h2>Bem-vindo de volta!</h2>
+          <form onsubmit="alert('Login realizado com sucesso!'); showPage('dashboard'); return false;">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" class="form-control" value="usuario@exemplo.com" required>
+            </div>
+            <div class="form-group">
+              <label>Senha</label>
+              <input type="password" class="form-control" value="123456" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Entrar</button>
+          </form>
+          <div class="auth-footer-link"><p>Não tem uma conta? <a onclick="showPage('cadastro')">Cadastre-se</a></p></div>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- CADASTRO -->
+  <template id="cadastro">
+    <div class="auth-container">
+      <header class="auth-header"><h1>Sistema de Gerenciamento de Tarefas</h1></header>
+      <main>
+        <div class="auth-card">
+          <h2>Criar sua conta</h2>
+          <form onsubmit="alert('Conta criada com sucesso! Faça login para continuar.'); showPage('login'); return false;">
+            <div class="form-group"><label>Nome completo</label><input type="text" class="form-control" required></div>
+            <div class="form-group"><label>Email</label><input type="email" class="form-control" required></div>
+            <div class="form-group"><label>Senha</label><input type="password" class="form-control" minlength="6" required></div>
+            <div class="form-group"><label>Confirmar senha</label><input type="password" class="form-control" minlength="6" required></div>
+            <button type="submit" class="btn btn-primary">Criar conta</button>
+          </form>
+          <div class="auth-footer-link"><p>Já tem uma conta? <a onclick="showPage('login')">Fazer login</a></p></div>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- DASHBOARD -->
+  <template id="dashboard">
+    <div class="app-layout">
+      <aside class="sidebar">
+        <header class="sidebar-header"><h2>Dashboard</h2></header>
+        <nav class="sidebar-nav">
+          <ul>
+            <li><a onclick="showPage('dashboard')" class="active">📋 Minhas Tarefas</a></li>
+            <li><a onclick="showPage('criar-tarefa')">➕ Criar Tarefa</a></li>
+            <li><a onclick="alert('Configurações em desenvolvimento')">⚙️ Configurações</a></li>
+            <li><a onclick="alert('Logout realizado com sucesso!'); showPage('login')">🚪 Sair</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="main-content">
+        <header class="main-header">
+          <h1>📋 Minhas Tarefas</h1>
+          <a onclick="showPage('criar-tarefa')" class="btn btn-primary">➕ Nova Tarefa</a>
+        </header>
+        <div class="tasks-grid">
+          <article class="task-card">
+            <div class="task-card-header"><h3>📄 Revisar proposta</h3><span>🔴</span></div>
+            <div class="task-card-body"><p>Verificar valores e prazos.</p></div>
+            <div class="task-card-footer">
+              <a onclick="showPage('editar-tarefa')" class="btn btn-secondary">✏️ Editar</a>
+              <a onclick="showPage('detalhes-tarefa')" class="btn btn-primary">👁️ Detalhes</a>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+  </template>
+
+  <!-- CRIAR TAREFA -->
+  <template id="criar-tarefa">
+    <div class="app-layout">
+      <aside class="sidebar"><header class="sidebar-header"><h2>Dashboard</h2></header></aside>
+      <main class="main-content">
+        <header class="main-header"><h1>Criar Nova Tarefa</h1></header>
+        <section class="task-details-card">
+          <form onsubmit="alert('Tarefa criada com sucesso!'); showPage('dashboard'); return false;">
+            <div class="form-group"><label>Título</label><input type="text" class="form-control" required></div>
+            <div class="form-group"><label>Descrição</label><textarea class="form-control"></textarea></div>
+            <div class="task-actions">
+              <button type="submit" class="btn btn-primary">Salvar</button>
+              <a onclick="showPage('dashboard')" class="btn btn-secondary">Cancelar</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </template>
+
+  <!-- EDITAR TAREFA -->
+  <template id="editar-tarefa">
+    <div class="app-layout">
+      <main class="main-content">
+        <header class="main-header"><h1>Editar Tarefa</h1></header>
+        <section class="task-details-card">
+          <form onsubmit="alert('Tarefa atualizada!'); showPage('dashboard'); return false;">
+            <div class="form-group"><label>Título</label><input type="text" class="form-control" value="Revisar proposta"></div>
+            <div class="form-group"><label>Descrição</label><textarea class="form-control">Verificar valores e prazos</textarea></div>
+            <div class="task-actions">
+              <button type="submit" class="btn btn-primary">Salvar</button>
+              <a onclick="showPage('dashboard')" class="btn btn-secondary">Cancelar</a>
+              <a onclick="showPage('confirmar-exclusao')" class="btn btn-danger">Excluir</a>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </template>
+
+  <!-- DETALHES TAREFA -->
+  <template id="detalhes-tarefa">
+    <div class="app-layout">
+      <main class="main-content">
+        <header class="main-header"><h1>Detalhes da Tarefa</h1></header>
+        <section class="task-details-card">
+          <h2>Revisar proposta</h2>
+          <p>Status: Pendente</p>
+          <p>Descrição: Verificar valores e prazos.</p>
+          <div class="task-actions">
+            <a onclick="showPage('editar-tarefa')" class="btn btn-secondary">Editar</a>
+            <a onclick="showPage('confirmar-exclusao')" class="btn btn-danger">Excluir</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </template>
+
+  <!-- CONFIRMAR EXCLUSÃO -->
+  <template id="confirmar-exclusao">
+    <div class="confirmacao-modal">
+      <div class="modal-content">
+        <h2>Confirmar Exclusão</h2>
+        <p>Tem certeza que deseja excluir esta tarefa?</p>
+        <div class="modal-actions">
+          <a onclick="alert('Tarefa excluída!'); showPage('dashboard')" class="btn btn-danger">Sim</a>
+          <a onclick="showPage('detalhes-tarefa')" class="btn btn-secondary">Cancelar</a>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <!-- TAREFA CRIADA -->
+  <template id="tarefa-criada">
+    <div class="app-layout">
+      <main class="main-content">
+        <header class="main-header"><h1>Tarefa Criada!</h1></header>
+        <section class="task-details-card">
+          <p class="success-message">✅ Sua tarefa foi criada com sucesso!</p>
+          <div class="task-actions">
+            <a onclick="showPage('dashboard')" class="btn btn-primary">Ver Tarefas</a>
+            <a onclick="showPage('criar-tarefa')" class="btn btn-secondary">Criar Outra</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </template>
+
+  <!-- Script SPA -->
+  <script>
+    function showPage(pageId) {
+      document.getElementById('menu').style.display = 'none';
+      const template = document.getElementById(pageId);
+      const app = document.getElementById('app');
+      app.innerHTML = template ? template.innerHTML : '<p>Página não encontrada.</p>';
+      window.scrollTo(0,0);
+    }
+  </script>
+</body>
+</html>
